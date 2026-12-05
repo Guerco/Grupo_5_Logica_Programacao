@@ -15,35 +15,55 @@ programa
 	
 	funcao inicio()
 	{
-		inteiro matriz[TAM_LINHA][TAM_COLUNA]
-		inteiro soma_linhas[TAM_LINHA]
-		inteiro idx_maior = 0
+		inteiro matriz[TAM_LINHA][TAM_COLUNA], idx_linha
 
+		le_matriz(matriz)
+		idx_linha = obtem_linha_maior_soma(matriz)
+		imprime_matriz(matriz)
+		
+		escreva("\nA linha ", idx_linha)
+		escreva(" é aquela cuja soma dos elementos seja a maior entre todas.")
+		escreva("\nObservação: a contagem começa na linha 0.")
+	}
+
+
+	// as funcoes abaixo foram implementadas pensando na legibilidade do codigo
+	// embora adicionem redundancia e aumentem o tempo de execucao
+	funcao le_matriz(inteiro m[][]) {
 		para (inteiro i = 0; i < TAM_LINHA; i++) {			
-			soma_linhas[i] = 0
-			
 			para (inteiro j = 0; j < TAM_COLUNA; j++) {
 				escreva("Insira o elemento da coordenada (", i)
 				escreva(", ", j, "): ")
-				leia(matriz[i][j])
-				soma_linhas[i] += matriz[i][j]
+				leia(m[i][j])
 			}
+		}
+	}
+
+	funcao inteiro obtem_linha_maior_soma(inteiro m[][]) {
+		inteiro soma_linhas[TAM_LINHA], idx_maior = 0
+		
+		para (inteiro i = 0; i < TAM_LINHA; i++) {
+			soma_linhas[i] = 0
+				
+			para (inteiro j = 0; j < TAM_COLUNA; j++) {
+				soma_linhas[i] += m[i][j]
+			}
+	
 			se (soma_linhas[i] > soma_linhas[idx_maior])
 				idx_maior = i
 		}
+		retorne idx_maior
+	}
 
+	funcao imprime_matriz(inteiro m[][]) {
 		limpa()
 		escreva("Matriz final:\n")
-		para (inteiro i = 0; i < TAM_LINHA; i++) {
+		para (inteiro i = 0; i < TAM_LINHA; i++) {			
 			para (inteiro j = 0; j < TAM_COLUNA; j++) {
-				escreva(matriz[i][j], " ")
+				escreva(m[i][j], " ")
 			}
 			escreva("\n")
 		}
-
-		escreva("A linha ", idx_maior)
-		escreva(" é aquela cuja soma dos elementos seja a maior entre todas.")
-		escreva("\nObservação: a contagem começa na linha 0.")
 	}
 }
 /* $$$ Portugol Studio $$$ 
@@ -51,9 +71,9 @@ programa
  * Esta seção do arquivo guarda informações do Portugol Studio.
  * Você pode apagá-la se estiver utilizando outro editor.
  * 
- * @POSICAO-CURSOR = 373; 
+ * @POSICAO-CURSOR = 719; 
  * @PONTOS-DE-PARADA = ;
- * @SIMBOLOS-INSPECIONADOS = {soma_linhas, 19, 10, 11};
+ * @SIMBOLOS-INSPECIONADOS = {matriz, 18, 10, 6};
  * @FILTRO-ARVORE-TIPOS-DE-DADO = inteiro, real, logico, cadeia, caracter, vazio;
  * @FILTRO-ARVORE-TIPOS-DE-SIMBOLO = variavel, vetor, matriz, funcao;
  */
