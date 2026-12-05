@@ -25,10 +25,15 @@ programa
 		escreva(" é aquela cuja soma dos elementos seja a maior entre todas.")
 		escreva("\nObservação: a contagem começa na linha 0.")
 	}
+	
 
-
-	// as funcoes abaixo foram implementadas pensando na legibilidade do codigo
-	// embora adicionem redundancia e aumentem o tempo de execucao
+	/*
+	as funcoes abaixo foram implementadas pensando na legibilidade do
+	codigo e na clareza do output. entretanto, o probolema poderia
+	ser resolvido com apenas dois laços aninhados: a soma das 
+	elementos das linhas poderia ser feita após cada input e não há a
+	necessidade de imprimir a matriz final
+	*/
 	funcao le_matriz(inteiro m[][]) {
 		para (inteiro i = 0; i < TAM_LINHA; i++) {			
 			para (inteiro j = 0; j < TAM_COLUNA; j++) {
@@ -71,7 +76,7 @@ programa
  * Esta seção do arquivo guarda informações do Portugol Studio.
  * Você pode apagá-la se estiver utilizando outro editor.
  * 
- * @POSICAO-CURSOR = 719; 
+ * @POSICAO-CURSOR = 901; 
  * @PONTOS-DE-PARADA = ;
  * @SIMBOLOS-INSPECIONADOS = {matriz, 18, 10, 6};
  * @FILTRO-ARVORE-TIPOS-DE-DADO = inteiro, real, logico, cadeia, caracter, vazio;
