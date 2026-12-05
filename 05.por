@@ -37,6 +37,7 @@ programa {
 		}
 	}
 
+	// adaptacao do algoritmo de bubble sort
 	funcao ordena(inteiro vetor[]) {
 		logico trocou
 		inteiro aux
@@ -60,7 +61,7 @@ programa {
  * Esta seção do arquivo guarda informações do Portugol Studio.
  * Você pode apagá-la se estiver utilizando outro editor.
  * 
- * @POSICAO-CURSOR = 278; 
+ * @POSICAO-CURSOR = 779; 
  * @PONTOS-DE-PARADA = ;
  * @SIMBOLOS-INSPECIONADOS = ;
  * @FILTRO-ARVORE-TIPOS-DE-DADO = inteiro, real, logico, cadeia, caracter, vazio;
